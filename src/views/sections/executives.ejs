@@ -1,0 +1,28 @@
+<section id="executives" class="section-padding executives-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Meet The Team</span>
+      <h2 class="section-title">Our Executives</h2>
+      <p class="section-desc">The people leading AfroNative Entertainment.</p>
+    </div>
+
+    <div class="executives-grid">
+      <% site.executives.forEach(function (executive) { %>
+      <article class="executive-card">
+        <div class="executive-image-wrap">
+          <img
+            class="executive-image"
+            src="<%= executive.image %>"
+            alt="<%= executive.name %>, <%= executive.position %>"
+            loading="lazy"
+          >
+        </div>
+        <div class="executive-details">
+          <h3 class="executive-name"><%= executive.name %></h3>
+          <p class="executive-position"><%= executive.position %></p>
+        </div>
+      </article>
+      <% }); %>
+    </div>
+  </div>
+</section>

@@ -40,6 +40,7 @@ module.exports = {
     'navbar',
     'hero',
     'about',
+    'executives',
     'past-events',
     'upcoming-event',
     'social',
@@ -128,6 +129,36 @@ module.exports = {
       },
     ],
   },
+
+  /* EXECUTIVES ------------------------------------------------------- */
+  // Executive profiles and matching photos in public/images.
+  executives: [
+    {
+      name: 'Mr. Boahen Emmanuel Jesse',
+      position: 'President and Media & Visual Production Director',
+      image: '/images/president.jpg',
+    },
+    {
+      name: 'Mr. Raphael Brooks Duodu Isaac',
+      position: 'Vice President and Brand & Strategy Director',
+      image: '/images/vice-president.jpg',
+    },
+    {
+      name: 'Mr. Kofi Asare Kodjie',
+      position: 'Business & Finance Director',
+      image: '/images/finance-director.jpg',
+    },
+    {
+      name: 'ENGR. Gideon Agyemang Duah',
+      position: 'Creative Director',
+      image: '/images/creative-director.jpg',
+    },
+    {
+      name: 'Mr. Enoch Abekah Yaw Alimsiwen Jnr.',
+      position: 'Content & Social Media Director',
+      image: '/images/media-director.jpg',
+    },
+  ],
 
   /* 6. PAST EVENTS --------------------------------------------------- */
   pastEvents: {
