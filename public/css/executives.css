@@ -14,6 +14,34 @@
   border-radius: var(--radius-md);
   background: var(--color-card-bg);
   transition: var(--transition);
+  animation: executive-card-enter 500ms ease both;
+}
+
+.executive-card:nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.executive-card:nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.executive-card:nth-child(4) {
+  animation-delay: 210ms;
+}
+
+.executive-card:nth-child(5) {
+  animation-delay: 280ms;
+}
+
+@keyframes executive-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .executive-card:hover {
@@ -49,4 +77,48 @@
   color: var(--color-gold);
   font-size: 0.9rem;
   font-weight: 700;
+}
+
+.management-section {
+  background-color: var(--color-black);
+}
+
+.management-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.management-card {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-card-bg);
+}
+
+.management-image-wrap {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--color-card-hover), var(--color-dark));
+}
+
+.management-image-placeholder {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  color: var(--color-white-dim);
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+  .management-grid {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+  }
 }

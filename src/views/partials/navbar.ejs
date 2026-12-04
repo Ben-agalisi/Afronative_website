@@ -2,19 +2,21 @@
 <header class="navbar">
   <div class="container nav-container">
 
-    <a href="#hero" class="brand-logo-wrap" aria-label="<%= site.name %> home">
+    <a href="<%= currentPage === 'executives' ? '/#hero' : '#hero' %>" class="brand-logo-wrap" aria-label="<%= site.name %> home">
       <img src="<%= site.assets.logoSmall %>" alt="<%= site.name %>" class="brand-logo-img" width="<%= site.assets.logoSmallSize.width %>" height="<%= site.assets.logoSmallSize.height %>">
     </a>
 
     <nav aria-label="Main Navigation">
       <ul class="nav-menu" id="main-menu">
         <% site.nav.forEach(function (item) { %>
-        <li><a href="<%= item.href %>" class="nav-link"><%= item.label %></a></li>
+        <% var itemHref = currentPage === 'executives' && item.href.charAt(0) === '#' ? '/' + item.href : item.href; %>
+        <% var itemActive = currentPage === 'executives' && item.href === '/executives'; %>
+        <li><a href="<%= itemHref %>" class="nav-link<%= itemActive ? ' active' : '' %>"<% if (itemActive) { %> aria-current="page"<% } %>><%= item.label %></a></li>
         <% }); %>
       </ul>
     </nav>
 
-    <a href="<%= site.navCta.href %>" class="nav-social-btn">
+    <a href="<%= currentPage === 'executives' && site.navCta.href.charAt(0) === '#' ? '/' + site.navCta.href : site.navCta.href %>" class="nav-social-btn">
       <span><%= site.navCta.label %></span>
     </a>
 

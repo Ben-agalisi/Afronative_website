@@ -68,6 +68,7 @@ module.exports = {
   /* 3. NAVIGATION ---------------------------------------------------- */
   nav: [
     { label: 'About Us', href: '#about' },
+    { label: 'Executives', href: '/executives' },
     { label: 'Past Events', href: '#past-events' },
     { label: 'Upcoming Event', href: '#upcoming-event' },
     { label: 'Connect', href: '#socials' },
@@ -157,6 +158,23 @@ module.exports = {
       name: 'Mr. Enoch Abekah Yaw Alimsiwen Jnr.',
       position: 'Content & Social Media Director',
       image: '/images/media-director.jpg',
+    },
+  ],
+  managementTeam: [
+    {
+      name: 'Miss. Josephine Asare',
+      position: 'Head of Management',
+      image: '/images/josephine-asare.jpg',
+    },
+    {
+      name: 'Mr. Richard Nutsugah',
+      position: 'Assistant Head of Management',
+      image: '/images/richard-nutsugah.webp',
+    },
+    {
+      name: 'Mr. Samuel Yeboah',
+      position: 'Head of Media & Visual Production',
+      image: '/images/samuel-yeboah.jpg',
     },
   ],
 

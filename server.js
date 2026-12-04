@@ -68,9 +68,24 @@ app.get('/', async (req, res) => {
     res.render('pages/home', {
       site: siteData,
       upcomingEvent: getUpcomingEvent(siteData),
+      currentPage: 'home',
     });
   } catch (err) {
     console.error('Failed to render home page:', err.message);
+    res.status(500).send('Page temporarily unavailable');
+  }
+});
+
+// Executive team page
+app.get('/executives', async (req, res) => {
+  try {
+    const siteData = await getContent();
+    res.render('pages/executives', {
+      site: siteData,
+      currentPage: 'executives',
+    });
+  } catch (err) {
+    console.error('Failed to render executives page:', err.message);
     res.status(500).send('Page temporarily unavailable');
   }
 });

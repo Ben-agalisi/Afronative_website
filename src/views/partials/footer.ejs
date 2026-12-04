@@ -8,9 +8,10 @@
       </div>
 
       <ul class="footer-nav">
-        <li><a href="#hero">Home</a></li>
+        <li><a href="<%= currentPage === 'executives' ? '/#hero' : '#hero' %>">Home</a></li>
         <% site.nav.forEach(function (item) { %>
-        <li><a href="<%= item.href %>"><%= item.label %></a></li>
+        <% var itemHref = currentPage === 'executives' && item.href.charAt(0) === '#' ? '/' + item.href : item.href; %>
+        <li><a href="<%= itemHref %>"><%= item.label %></a></li>
         <% }); %>
       </ul>
 
