@@ -2,8 +2,9 @@
    content.js  |  FETCHES LIVE CONTENT FROM DJANGO ADMIN
    --------------------------------------------------------------------------
    This service replaces the static site.js data with live data from the
-   Django admin API. It caches the response for 60 seconds so the server
-   doesn't hit Django on every page load.
+   Django admin API. It caches the response for 5 seconds so the server
+   doesn't hit Django on every page load. After that, a page request waits
+   for fresh content before rendering.
 
    If Django is down or slow, it falls back to the static site.js data,
    so the website NEVER breaks because the admin is unavailable.
@@ -174,34 +175,19 @@ function mergeDjangoIntoStatic(djangoData) {
  * Returns the merged site content.
  *
  * Algorithm:
- * 1. If cache is fresh (< 60 seconds old), return it immediately.
- * 2. If cache is stale, serve the cached copy immediately and refresh in
- *    the background (so the user never waits).
- * 3. If no cache yet (first request), fetch synchronously.
- * 4. If Django fails, fall back to the static site.js data.
+ * 1. If the cache is fresh (< 5 seconds old), return it immediately.
+ * 2. If the cache is stale or missing, fetch current content from Django.
+ * 3. If Django fails, serve the last successful cache or static site.js data.
  *
  * The website NEVER breaks because Django is down.
  */
 async function getContent() {
   const now = Date.now();
 
-  // --- Case 1: Cache is fresh — return it immediately ---
   if (cachedContent && (now - lastFetchTime) < CACHE_TTL) {
     return cachedContent;
   }
 
-  // --- Case 2: Cache is stale — serve cached copy and refresh in background ---
-  if (cachedContent) {
-    // Return the stale cache immediately (user doesn't wait)
-    const staleCopy = cachedContent;
-
-    // Refresh in the background (don't await — user already got data)
-    refreshCacheInBackground();
-
-    return staleCopy;
-  }
-
-  // --- Case 3: No cache yet (first request) — fetch synchronously ---
   try {
     const djangoData = await fetchFromDjango();
     
@@ -217,38 +203,20 @@ async function getContent() {
       return merged;
     }
   } catch (err) {
+    if (cachedContent) {
+      console.error('[content.js] Failed to refresh Django content; using last successful cache:', err.message);
+      return cachedContent;
+    }
     console.error('[content.js] Failed to fetch from Django:', err.message);
     console.error('[content.js] Falling back to static site.js data');
   }
 
-  // --- Case 4: Fallback to static site.js ---
   if (staticSite) {
     return JSON.parse(JSON.stringify(staticSite));
   }
 
   // Last resort: throw if even static data is missing
   throw new Error('No content available — neither Django API nor static site.js could be loaded');
-}
-
-/**
- * Background refresh: fetches from Django and updates the cache.
- * Runs silently — errors are logged but don't affect the site.
- */
-async function refreshCacheInBackground() {
-  try {
-    const djangoData = await fetchFromDjango();
-    console.log('[content.js] Background refresh — Django response:', JSON.stringify(djangoData, null, 2));
-    const merged = mergeDjangoIntoStatic(djangoData);
-
-    if (merged) {
-      cachedContent = merged;
-      lastFetchTime = Date.now();
-      console.log('[content.js] Background cache refreshed from Django');
-    }
-  } catch (err) {
-    console.error('[content.js] Background refresh failed:', err.message);
-    // Keep the old cache — it's still valid for display
-  }
 }
 
 module.exports = getContent;

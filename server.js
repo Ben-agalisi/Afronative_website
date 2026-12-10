@@ -14,6 +14,7 @@ const express = require('express');
 const compression = require('compression');
 const path = require('path');
 const getContent = require('./src/services/content');
+const getContentVersion = require('./src/services/content-version');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -62,11 +63,24 @@ function getUpcomingEvent(siteData) {
 }
 
 // Home page — fetches live content from Django, falls back to static data
+app.get('/api/content-version', async (req, res) => {
+  res.set('Cache-Control', 'public, max-age=0, s-maxage=10, stale-while-revalidate=20');
+
+  try {
+    const siteData = await getContent();
+    res.json({ version: getContentVersion(siteData) });
+  } catch (err) {
+    console.error('Failed to check content version:', err.message);
+    res.status(503).json({ error: 'Content version temporarily unavailable' });
+  }
+});
+
 app.get('/', async (req, res) => {
   try {
     const siteData = await getContent();
     res.render('pages/home', {
       site: siteData,
+      contentVersion: getContentVersion(siteData),
       upcomingEvent: getUpcomingEvent(siteData),
       currentPage: 'home',
     });
@@ -82,6 +96,7 @@ app.get('/executives', async (req, res) => {
     const siteData = await getContent();
     res.render('pages/executives', {
       site: siteData,
+      contentVersion: getContentVersion(siteData),
       currentPage: 'executives',
     });
   } catch (err) {
